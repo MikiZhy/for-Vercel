@@ -29,7 +29,319 @@ const SITE_NAMES = { 1: "\u6148\u7231\u5FC3\u7075", 2: "\u767E\u79D1\u5168\u96C6
 .home-page .home-sub-arrow {
   color: #A18A72 !important;
 }
+
+.home-page .home-sub-section-title {
+  background: #F0E4D4;
+  color: #9A7953;
+  font-size: 13px;
+  font-weight: 720;
+  padding: 8px 14px;
+}
 `; document.head.appendChild(style); } 
+
+// 首页精选导航：固定 FID/TID；不依赖后台目录顺序。
+const CAXL_HOME_GROUPS = [
+  {
+    "fid": 1,
+    "name": "初学｜实用工具｜打印下载",
+    "sections": [
+      {
+        "section": "初学入门",
+        "items": [
+          {
+            "name": "初学-必看合集",
+            "url": "#/1/25463"
+          },
+          {
+            "name": "初学-推荐功课",
+            "url": "#/1/f/262"
+          },
+          {
+            "name": "近期大日子礼佛",
+            "url": "#/1/56577"
+          },
+          {
+            "name": "随缘请开示",
+            "url": "#/1/56010"
+          },
+          {
+            "name": "五大法宝｜放生｜（小）佛台｜上香",
+            "url": "#/1/f/261"
+          },
+          {
+            "name": "入门资料｜视听书",
+            "url": "#/1/f/39"
+          },
+          {
+            "name": "初学-必备专题",
+            "url": "#/1/f/263"
+          },
+          {
+            "name": "认识慈爱心灵",
+            "url": "/fofa/bbs/forum.php?mod=viewthread&tid=56624"
+          }
+        ]
+      },
+      {
+        "section": "实用工具",
+        "items": [
+          {
+            "name": "电子计数器",
+            "url": "#/1/56270"
+          }
+        ]
+      },
+      {
+        "section": "打印下载",
+        "items": [
+          {
+            "name": "佛台打印下载",
+            "url": "https://aidu.blisslotus.cloud/yun/caxl/index.php?share/folder&user=1&sid=vxRdmKM6"
+          },
+          {
+            "name": "经文、升文打印资料| 下载",
+            "url": "https://au.blisslotus.cloud/yun/caxl/index.php?share/folder&user=1&sid=E3fD7G2w"
+          },
+          {
+            "name": "经文卡片",
+            "url": "https://98idu.blisslotus.cloud/yun/caxl/index.php?share/folder&user=1&sid=kHIM5zQ7"
+          },
+          {
+            "name": "网盘下载",
+            "url": "#/1/22846"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "fid": 50,
+    "name": "每日自修｜最新发布",
+    "direct": "#/1/f/50"
+  },
+  {
+    "fid": 49,
+    "name": "热门合集｜开示精选",
+    "items": [
+      {
+        "name": "热门开示合集",
+        "url": "#/1/f/263"
+      },
+      {
+        "name": "周六联谊会",
+        "url": "#/1/f/620"
+      },
+      {
+        "name": "师父小妙言",
+        "url": "#/1/f/621"
+      },
+      {
+        "name": "灵验殊胜合集",
+        "url": "#/1/f/168"
+      },
+      {
+        "name": "治愈系短视频",
+        "url": "#/1/f/171"
+      },
+      {
+        "name": "三界玄学合集",
+        "url": "#/1/f/169"
+      },
+      {
+        "name": "日常百科合集",
+        "url": "#/1/f/170"
+      },
+      {
+        "name": "因果报应合集",
+        "url": "#/1/f/166"
+      },
+      {
+        "name": "情债难还合集",
+        "url": "#/1/f/165"
+      },
+      {
+        "name": "戒邪淫合集",
+        "url": "#/1/f/162"
+      },
+      {
+        "name": "戒杀业合集",
+        "url": "#/1/f/163"
+      },
+      {
+        "name": "修心合集",
+        "url": "#/1/f/164"
+      },
+      {
+        "name": "【尊师重道】开示合集",
+        "url": "#/1/1390"
+      },
+      {
+        "name": "【清修】你应知道的一切",
+        "url": "#/1/1281"
+      },
+      {
+        "name": "【7829心灵密码】合集",
+        "url": "#/1/737"
+      },
+      {
+        "name": "精彩节目录音精选｜可点选播放、搜索",
+        "url": "#/1/52347"
+      },
+      {
+        "name": "童子命知多少？",
+        "url": "#/1/26376"
+      }
+    ]
+  },
+  {
+    "fid": 36,
+    "name": "白话佛法｜共修学习",
+    "items": [
+      {
+        "name": "白话佛法｜为什么看",
+        "url": "#/1/44905"
+      },
+      {
+        "name": "白话佛法｜书籍精修共修课件",
+        "url": "#/1/f/561"
+      },
+      {
+        "name": "白话佛法｜深度专题共修课件",
+        "url": "#/1/f/186"
+      },
+      {
+        "name": "每日佛言佛语",
+        "url": "#/1/f/359"
+      },
+      {
+        "name": "白话佛法视频",
+        "url": "#/1/f/157"
+      },
+      {
+        "name": "广播讲座视频",
+        "url": "#/1/f/179"
+      },
+      {
+        "name": "广播讲座1-2册｜睡前一听",
+        "url": "#/1/f/44"
+      },
+      {
+        "name": "白话书籍1-12册｜美图笔记",
+        "url": "#/1/f/58"
+      },
+      {
+        "name": "笔记｜佛言佛语提取",
+        "url": "#/1/f/189"
+      },
+      {
+        "name": "有声书【白话FF】",
+        "url": "/fofa/baihua/mp3/books/?tim=1788856471161"
+      },
+      {
+        "name": "3万佛言佛语美图-可截屏或下载保存",
+        "url": "#/1/f/61"
+      },
+      {
+        "name": "博客白话佛法讲述于观音堂",
+        "url": "#/1/f/60"
+      },
+      {
+        "name": "弟子开示2册｜附图、音频",
+        "url": "#/1/f/335"
+      },
+      {
+        "name": "一周四次共修",
+        "url": "/fofa/rm/gx.php"
+      },
+      {
+        "name": "如何判断共修如理如法",
+        "url": "/fofa/bbs/forum.php?mod=viewthread&tid=56619&fromuid=42"
+      }
+    ]
+  },
+  {
+    "fid": 37,
+    "name": "师父说故事｜历年法会",
+    "items": [
+      {
+        "name": "师父说佛陀故事（全81个）",
+        "url": "#/1/f/48"
+      },
+      {
+        "name": "卢爷爷讲故事｜法会故事（2415）",
+        "url": "#/1/f/152"
+      },
+      {
+        "name": "历年法会｜音、文",
+        "url": "#/1/f/312"
+      }
+    ]
+  },
+  {
+    "fid": 89,
+    "name": "灵验分享｜博客更新",
+    "items": [
+      {
+        "name": "灵验分享",
+        "url": "#/1/f/89"
+      },
+      {
+        "name": "博客更新",
+        "url": "#/1/f/41"
+      }
+    ]
+  },
+  {
+    "fid": 431,
+    "name": "各类专题大全",
+    "legacyIndex": 4
+  },
+  {
+    "fid": 55,
+    "name": "天地游｜菩萨开示",
+    "legacyIndex": 3
+  },
+  {
+    "fid": 185,
+    "name": "English英文资料",
+    "legacyIndex": 5
+  },
+  {
+    "fid": 118,
+    "name": "APP防失联",
+    "direct": "/fofa/rm/app.php"
+  }
+];
+
+function renderCaxlHomeLink(item) {
+  return `<a class="home-sub-row" href="${escapeHtml(normalizeLegacyDestination(item.url, 1, false))}"><span>${escapeHtml(item.name)}</span><span class="home-sub-arrow">›</span></a>`;
+}
+function renderCaxlFixedGroup(group) {
+  if (group.sections) {
+    return group.sections.map(section => `<div class="home-sub-section-title">${escapeHtml(section.section)}</div>${section.items.map(renderCaxlHomeLink).join("")}`).join("");
+  }
+  return (group.items || []).map(renderCaxlHomeLink).join("");
+}
+function renderCaxlHomeMenu(box) {
+  box.innerHTML = CAXL_HOME_GROUPS.map(group => {
+    if (group.direct) {
+      return `<div class="home-category"><a class="home-category-head home-category-direct" href="${escapeHtml(group.direct)}"><span>${escapeHtml(group.name)}</span><span class="home-toggle-arrow">›</span></a></div>`;
+    }
+    const legacyIndex = Number.isInteger(group.legacyIndex) ? group.legacyIndex : -1;
+    return `<div class="home-category"><button class="home-category-head" onclick="toggleHomeCategory(1, ${group.fid}, this, ${legacyIndex})"><span>${escapeHtml(group.name)}</span><span class="home-toggle-arrow">›</span></button><div id="home-sub-1-${group.fid}" class="home-sub-list"></div></div>`;
+  }).join("");
+  const dynamic = CAXL_HOME_GROUPS.filter(group => Number.isInteger(group.legacyIndex));
+  scheduleHomeSubPreload(1, dynamic);
+  const runTravel = () => prepareFlattenedHomeChildren(1, {fid:55}).catch(() => []);
+  if ("requestIdleCallback" in window) window.requestIdleCallback(runTravel, {timeout:1200});
+  else window.setTimeout(runTravel, 0);
+  if (IS_RENDER) {
+    setRenderHomeCache(1, box.innerHTML);
+    setTimeout(scheduleRenderPostPrefetch, 500);
+    setTimeout(scheduleRenderStaticPrefetch, 650);
+  }
+}
+
 const RENDER_HOME_CACHE_VERSION = "v2";
 const RENDER_HOME_CACHE_PREFIX = `caxl_render_home_${RENDER_HOME_CACHE_VERSION}_site_`;
 
@@ -65,12 +377,48 @@ function restoreRenderHomeCache() {
   });
 }
 
-async function renderHome() { ensureHomeHierarchyStyles(); const app = document.getElementById("app"); const route = getRoute(); const q = route.params.get("q") || ""; const legacySite = Number(route.params.get("s") || 0); const mode = route.params.get("mode") === "full" ? "full" : "title"; let sites = (route.params.get("sites") || "") .split(",") .map(value => Number(value)) .filter(value => value >= 1 && value <= 6); if (!sites.length && legacySite >= 1 && legacySite <= 3) { sites = [legacySite]; } if (!sites.length) { sites = SEARCH_SOURCE_IDS.slice(); } if (q) { renderSearchHome(q, mode, sites); return; } app.innerHTML = ` <main class="page home-page"> <div class="page-share-row home-share-row"> <button type="button" class="share-page-btn" onclick="shareCurrentPage()"> \u8F6C\u53D1\u672C\u9875 </button> </div> <section class="home-search-wrap"> ${searchBox(0, "", false)} </section> <section class="static-section"> <div class="static-grid"> ${STATIC_LINKS.map(item => ` <a class="static-link" href="${escapeHtml(renderSafeLocalUrl(item.url))}"> <div class="static-title"> ${escapeHtml(item.title)} </div> </a> `).join("")} </div> </section> <div id="homeLibraries"> <section class="home-library"> <div class="home-library-title"> \u6148\u7231\u5FC3\u7075 </div> <div id="home-site-1" class="home-library-body"> <div class="home-small-loading">\u6B63\u5728\u8BFB\u53D6\u76EE\u5F55\u2026\u2026</div> </div> </section> <section class="home-library"> <div class="home-library-title"> \u767E\u79D1\u5168\u96C6 </div> <div id="home-site-2" class="home-library-body"> <div class="home-small-loading">\u6B63\u5728\u8BFB\u53D6\u76EE\u5F55\u2026\u2026</div> </div> </section> <section class="home-library"> <div class="home-library-title"> \u5FC3\u7075\u767E\u79D1 </div> <div id="home-site-3" class="home-library-body"> <div class="home-small-loading">\u6B63\u5728\u8BFB\u53D6\u76EE\u5F55\u2026\u2026</div> </div> </section> </div> </main> `; restoreRenderHomeCache(); if (IS_RENDER) setTimeout(scheduleRenderStaticPrefetch, 350); Promise.all([ loadHomeSite(1), loadHomeSite(2), loadHomeSite(3) ]); } const CAXL_DISPLAY_NAMES = [ (IS_RENDER ? "\u5165\u95E8\uFF5C\u535A\u5BA2\uFF5C\u5206\u4EAB\uFF5C\u6253\u5370\uFF5C\u5E94\u7528" : "\u5165\u95E8\uFF5C\u535A\u5BA2\uFF5C\u5206\u4EAB"), "\u6BCF\u65E5\u81EA\u4FEE\uFF5C\u5F00\u793A\u7CBE\u9009\uFF5C\u5E08\u7236\u8BF4\u6545\u4E8B", "\u767D\u8BDD\u4F5B\u6CD5\uFF5C\u5171\u4FEE\u8BFE\u4EF6\uFF5C\u6CD5\u4F1A", "\u5929\u5730\u6E38\uFF5C\u83E9\u8428\u5F00\u793A", "\u5404\u7C7B\u4E13\u9898\u5927\u5168", "English\u82F1\u6587\u8D44\u6599", "APP\u9632\u5931\u8054" ]; let caxlRootViewPromise = null; function normalizeCaxlName(value) { return String(value || "") .replace(/[\s\u00B7\u30FB\u2014_\-\uFF5C|/&\uFF0B+\u3001\uFF0C,\uFF08\uFF09()\u3010\u3011\[\]]+/g, "") .trim(); } function filterCaxlRootChildren(children) { const hiddenHomeCategories = [ "\u5FC3\u7075\u767E\u79D1", "\u89C6\u9891\u70B9\u64AD", "\u97F3\u9891\u70B9\u64AD", "\u5404\u7C7B\u7545\u542C\u5408\u96C6", "\u89C6\u9891\u8D44\u6599", "\u6148\u7231\u5FC3\u7075\u5176\u4ED6\u5E73\u53F0" ]; return (Array.isArray(children) ? children : []) .filter(item => { const normalizedName = normalizeCaxlName(item && item.name); const isHiddenExact = hiddenHomeCategories.some(keyword => normalizedName.includes(normalizeCaxlName(keyword))); const isGroupQaPractice = normalizedName.includes("\u8FDB\u7FA4") || (normalizedName.includes("\u7B54\u7591") && normalizedName.includes("\u5171\u4FEE")); return !isHiddenExact && !isGroupQaPractice; }); } function renameCaxlRootChildren(children) { return filterCaxlRootChildren(children) .map((item, index) => ({ ...item, name: CAXL_DISPLAY_NAMES[index] || item.name })); } async function getCaxlRootView() { if (caxlRootViewPromise) { return caxlRootViewPromise; } caxlRootViewPromise = (async () => { const response = await fetch(`${API_BASE}/api/nav.php?s=1`); const data = await response.json(); if (!data.ok) { throw new Error("CAXL root failed"); } const children = renameCaxlRootChildren(data.children || []); const appItem = children[6]; if (appItem) { try { const finalUrl = await resolveFinalHomeUrl(1, appItem); if (finalUrl) { appItem.homeFinalUrl = finalUrl; } } catch { } } return children; })(); try { return await caxlRootViewPromise; } catch (error) { caxlRootViewPromise = null; throw error; } } function makeCaxlFixedItem(name, url) { return { name, url, redirect: true, fid: 0, threads: 0 }; } function curateCaxlHomeChildren(homeIndex, rawChildren) { let children = Array.isArray(rawChildren) ? rawChildren.slice() : []; const fromIndex = (list, index, name) => { const item = list[index]; return item ? { ...item, name } : null; }; if (homeIndex === 0) { const hiddenWords = [ "\u7ECF\u6587\u6559\u5FF5", "\u975E\u5FAE\u4FE1\u5B66\u4E60\u7FA4", "\u5728\u7EBF\u54A8\u8BE2\u5B66\u4E60\u7FA4" ]; const base = children.filter(item => { const name = normalizeCaxlName(item && item.name); return !hiddenWords.some(word => name.includes(normalizeCaxlName(word))); }); return [ fromIndex(base, 0, "\u521D\u5B66-\u5FC5\u770B\u5408\u96C6"), fromIndex(base, 1, "\u4E94\u5927\u6CD5\u5B9D\uFF5C\u653E\u751F\uFF5C\uFF08\u5C0F\uFF09\u4F5B\u53F0\uFF5C\u4E0A\u9999"), fromIndex(base, 2, "\u5165\u95E8\u8D44\u6599\uFF5C\u89C6\u542C\u4E66"), fromIndex(base, 3, "\u521D\u5B66-\u5FC5\u5907\u4E13\u9898"), makeCaxlFixedItem("\u521D\u5B66-\u63A8\u8350\u529F\u8BFE", "#/1/f/262"), fromIndex(base, 4, "\u7075\u9A8C\u5206\u4EAB"), fromIndex(base, 5, "\u535A\u5BA2\u66F4\u65B0"), makeCaxlFixedItem("\u968F\u7F18\u8BF7\u5F00\u793A", "#/1/56010"), makeCaxlFixedItem("\u8FD1\u671F\u5927\u65E5\u5B50\u793C\u4F5B", "#/1/56577"), makeCaxlFixedItem("\u7535\u5B50\u8BA1\u6570\u5668", "#/1/56270"), makeCaxlFixedItem("\u4F5B\u53F0\u6253\u5370\u4E0B\u8F7D", "https://aidu.blisslotus.cloud/yun/caxl/index.php?share/folder&user=1&sid=vxRdmKM6"), makeCaxlFixedItem("\u7ECF\u6587\u3001\u5347\u6587\u6253\u5370\u8D44\u6599| \u4E0B\u8F7D", "https://au.blisslotus.cloud/yun/caxl/index.php?share/folder&user=1&sid=E3fD7G2w"), makeCaxlFixedItem("\u7ECF\u6587\u5361\u7247", "https://98idu.blisslotus.cloud/yun/caxl/index.php?share/folder&user=1&sid=kHIM5zQ7"),
- ...(IS_RENDER ? [
+async function renderHome() { ensureHomeHierarchyStyles(); const app = document.getElementById("app"); const route = getRoute(); const q = route.params.get("q") || ""; const legacySite = Number(route.params.get("s") || 0); const mode = route.params.get("mode") === "full" ? "full" : "title"; let sites = (route.params.get("sites") || "") .split(",") .map(value => Number(value)) .filter(value => value >= 1 && value <= 6); if (!sites.length && legacySite >= 1 && legacySite <= 3) { sites = [legacySite]; } if (!sites.length) { sites = SEARCH_SOURCE_IDS.slice(); } if (q) { renderSearchHome(q, mode, sites); return; } app.innerHTML = ` <main class="page home-page"> <div class="page-share-row home-share-row"> <button type="button" class="share-page-btn" onclick="shareCurrentPage()"> \u8F6C\u53D1\u672C\u9875 </button> </div> <section class="home-search-wrap"> ${searchBox(0, "", false)} </section> <section class="static-section"> <div class="static-grid"> ${STATIC_LINKS.map(item => ` <a class="static-link" href="${escapeHtml(renderSafeLocalUrl(item.url))}"> <div class="static-title"> ${escapeHtml(item.title)} </div> </a> `).join("")} </div> </section> <div id="homeLibraries"> <section class="home-library"> <div class="home-library-title"> \u6148\u7231\u5FC3\u7075 </div> <div id="home-site-1" class="home-library-body"> <div class="home-small-loading">\u6B63\u5728\u8BFB\u53D6\u76EE\u5F55\u2026\u2026</div> </div> </section> <section class="home-library"> <div class="home-library-title"> \u767E\u79D1\u5168\u96C6 </div> <div id="home-site-2" class="home-library-body"> <div class="home-small-loading">\u6B63\u5728\u8BFB\u53D6\u76EE\u5F55\u2026\u2026</div> </div> </section> <section class="home-library"> <div class="home-library-title"> \u5FC3\u7075\u767E\u79D1 </div> <div id="home-site-3" class="home-library-body"> <div class="home-small-loading">\u6B63\u5728\u8BFB\u53D6\u76EE\u5F55\u2026\u2026</div> </div> </section> </div> </main> `; restoreRenderHomeCache(); if (IS_RENDER) setTimeout(scheduleRenderStaticPrefetch, 350); Promise.all([ loadHomeSite(1), loadHomeSite(2), loadHomeSite(3) ]); } const CAXL_DISPLAY_NAMES = [ "\u5165\u95E8\uFF5C\u535A\u5BA2\uFF5C\u5206\u4EAB\uFF5C\u6253\u5370\uFF5C\u5E94\u7528", "\u6BCF\u65E5\u81EA\u4FEE\uFF5C\u5F00\u793A\u7CBE\u9009\uFF5C\u5E08\u7236\u8BF4\u6545\u4E8B", "\u767D\u8BDD\u4F5B\u6CD5\uFF5C\u5171\u4FEE\u8BFE\u4EF6\uFF5C\u6CD5\u4F1A", "\u5929\u5730\u6E38\uFF5C\u83E9\u8428\u5F00\u793A", "\u5404\u7C7B\u4E13\u9898\u5927\u5168", "English\u82F1\u6587\u8D44\u6599", "APP\u9632\u5931\u8054" ]; let caxlRootViewPromise = null; function normalizeCaxlName(value) { return String(value || "") .replace(/[\s\u00B7\u30FB\u2014_\-\uFF5C|/&\uFF0B+\u3001\uFF0C,\uFF08\uFF09()\u3010\u3011\[\]]+/g, "") .trim(); } function filterCaxlRootChildren(children) { const hiddenHomeCategories = [ "\u5FC3\u7075\u767E\u79D1", "\u89C6\u9891\u70B9\u64AD", "\u97F3\u9891\u70B9\u64AD", "\u5404\u7C7B\u7545\u542C\u5408\u96C6", "\u89C6\u9891\u8D44\u6599", "\u6148\u7231\u5FC3\u7075\u5176\u4ED6\u5E73\u53F0" ]; return (Array.isArray(children) ? children : []) .filter(item => { const normalizedName = normalizeCaxlName(item && item.name); const isHiddenExact = hiddenHomeCategories.some(keyword => normalizedName.includes(normalizeCaxlName(keyword))); const isGroupQaPractice = normalizedName.includes("\u8FDB\u7FA4") || (normalizedName.includes("\u7B54\u7591") && normalizedName.includes("\u5171\u4FEE")); return !isHiddenExact && !isGroupQaPractice; }); } const CAXL_LEGACY_ROOT_FIDS = [1,37,36,55,431,185,118];
+function renameCaxlRootChildren(children) { const list = Array.isArray(children) ? children : []; return CAXL_LEGACY_ROOT_FIDS.map((fid,index) => { const item = list.find(x => x && Number(x.fid) === fid); return item ? {...item, name:CAXL_DISPLAY_NAMES[index]} : null; }).filter(Boolean); } async function getCaxlRootView() { if (caxlRootViewPromise) { return caxlRootViewPromise; } caxlRootViewPromise = (async () => { const response = await fetch(`${API_BASE}/api/nav.php?s=1`); const data = await response.json(); if (!data.ok) { throw new Error("CAXL root failed"); } const children = renameCaxlRootChildren(data.children || []); const appItem = children.find(item => Number(item.fid) === 118); if (appItem) { try { const finalUrl = await resolveFinalHomeUrl(1, appItem); if (finalUrl) { appItem.homeFinalUrl = finalUrl; } } catch { } } return children; })(); try { return await caxlRootViewPromise; } catch (error) { caxlRootViewPromise = null; throw error; } } function makeCaxlFixedItem(name, url) { return { name, url, redirect: true, fid: 0, threads: 0 }; } function curateCaxlHomeChildren(homeIndex, rawChildren) { let children = Array.isArray(rawChildren) ? rawChildren.slice() : []; const fromFid = (list, fid, name) => { const item = list.find(x => x && Number(x.fid) === fid); return item ? { ...item, name } : null; }; if (homeIndex === 0) { const hiddenWords = [ "\u7ECF\u6587\u6559\u5FF5", "\u975E\u5FAE\u4FE1\u5B66\u4E60\u7FA4", "\u5728\u7EBF\u54A8\u8BE2\u5B66\u4E60\u7FA4" ]; const base = children.filter(item => { const name = normalizeCaxlName(item && item.name); return !hiddenWords.some(word => name.includes(normalizeCaxlName(word))); }); return [ fromFid(base, 260, "\u521D\u5B66-\u5FC5\u770B\u5408\u96C6"), fromFid(base, 261, "\u4E94\u5927\u6CD5\u5B9D\uFF5C\u653E\u751F\uFF5C\uFF08\u5C0F\uFF09\u4F5B\u53F0\uFF5C\u4E0A\u9999"), fromFid(base, 39, "\u5165\u95E8\u8D44\u6599\uFF5C\u89C6\u542C\u4E66"), fromFid(base, 263, "\u521D\u5B66-\u5FC5\u5907\u4E13\u9898"), makeCaxlFixedItem("\u521D\u5B66-\u63A8\u8350\u529F\u8BFE", "#/1/f/262"), fromFid(base, 89, "\u7075\u9A8C\u5206\u4EAB"), fromFid(base, 41, "\u535A\u5BA2\u66F4\u65B0"), makeCaxlFixedItem("\u968F\u7F18\u8BF7\u5F00\u793A", "#/1/56010"), makeCaxlFixedItem("\u8FD1\u671F\u5927\u65E5\u5B50\u793C\u4F5B", "#/1/56577"), makeCaxlFixedItem("\u7535\u5B50\u8BA1\u6570\u5668", "#/1/56270"), makeCaxlFixedItem("\u4F5B\u53F0\u6253\u5370\u4E0B\u8F7D", "https://aidu.blisslotus.cloud/yun/caxl/index.php?share/folder&user=1&sid=vxRdmKM6"), makeCaxlFixedItem("\u7ECF\u6587\u3001\u5347\u6587\u6253\u5370\u8D44\u6599| \u4E0B\u8F7D", "https://au.blisslotus.cloud/yun/caxl/index.php?share/folder&user=1&sid=E3fD7G2w"), makeCaxlFixedItem("\u7ECF\u6587\u5361\u7247", "https://98idu.blisslotus.cloud/yun/caxl/index.php?share/folder&user=1&sid=kHIM5zQ7"),
+ ...[
    makeCaxlFixedItem("\u8BA4\u8BC6\u6148\u7231\u5FC3\u7075", "/fofa/bbs/forum.php?mod=viewthread&tid=56624"),
    makeCaxlFixedItem("\u4E00\u5468\u56DB\u6B21\u5171\u4FEE", "/fofa/rm/gx.php"),
-   makeCaxlFixedItem("\u5982\u4F55\u5224\u65AD\u5171\u4FEE\u5982\u7406\u5982", "/fofa/bbs/forum.php?mod=viewthread&tid=56619&fromuid=42")
- ] : []) ].filter(Boolean); } if (homeIndex === 1) { const hiddenWords = [ "\u8282\u76EE\u901F\u9012", "\u5FC3\u7075\u767E\u79D1", "\u6700\u5F3A\u641C\u7D22" ]; const base = children.filter(item => { const name = normalizeCaxlName(item && item.name); return !hiddenWords.some(word => name.includes(normalizeCaxlName(word))); }).slice(0, 5); const names = [ "\u6BCF\u65E5\u81EA\u4FEE\uFF5C\u6700\u65B0\u53D1\u5E03\uFF5C\u6700\u8FD1\u5927\u65E5\u5B50", "\u5F00\u793A\u7CBE\u9009\uFF5C\u8054\u8C0A\u4F1A\uFF5C\u5C0F\u5999\u8A00\uFF5C\u6CBB\u6108\u7CFB\uFF5C\u70ED\u95E8\u5408\u96C6", "\u5E08\u7236\u8BF4\u4F5B\u9640\u6545\u4E8B\uFF08\u516881\u4E2A\uFF09", "\u5362\u7237\u7237\u8BB2\u6545\u4E8B\uFF5C\u6CD5\u4F1A\u6545\u4E8B\uFF082415\uFF09", "\u7F51\u76D8\u4E0B\u8F7D" ]; return base.map((item, index) => ({ ...item, name: names[index] || item.name })); } if (homeIndex === 2) { return [ makeCaxlFixedItem("\u767D\u8BDD\u4F5B\u6CD5\uFF5C\u4E3A\u4EC0\u4E48\u770B", "#/1/44905"), fromIndex(children, 1, "\u767D\u8BDD\u4F5B\u6CD5\uFF5C\u4E66\u7C4D\u7CBE\u4FEE"), fromIndex(children, 2, "\u767D\u8BDD\u4F5B\u6CD5\uFF5C\u6DF1\u5EA6\u4E13\u9898"), fromIndex(children, 3, "\u6BCF\u65E5\u4F5B\u8A00\u4F5B\u8BED"), fromIndex(children, 4, "\u767D\u8BDD\u4F5B\u6CD5\u89C6\u9891"), fromIndex(children, 5, "\u5E7F\u64AD\u8BB2\u5EA7\u89C6\u9891"), fromIndex(children, 6, "\u5E7F\u64AD\u8BB2\u5EA71-2\u518C\uFF5C\u7761\u524D\u4E00\u542C"), fromIndex(children, 7, "\u767D\u8BDD\u4E66\u7C4D1-12\u518C\uFF5C\u7F8E\u56FE\u7B14\u8BB0"), makeCaxlFixedItem("\u7B14\u8BB0|\u4F5B\u8A00\u4F5B\u8BED\u63D0\u53D6", "#/1/f/189"), makeCaxlFixedItem("\u6709\u58F0\u4E66\u3010\u767D\u8BDDFF\u3011", "/fofa/baihua/mp3/books/?tim=1788856471161"), makeCaxlFixedItem("3\u4E07\u4F5B\u8A00\u4F5B\u8BED\u7F8E\u56FE-\u53EF\u622A\u5C4F\u6216\u4E0B\u8F7D\u4FDD\u5B58", "#/1/f/61"), fromIndex(children, 10, "\u535A\u5BA2\u767D\u8BDD\u4F5B\u6CD5\u8BB2\u8FF0\u4E8E\u89C2\u97F3\u5802"), fromIndex(children, 11, "\u5F1F\u5B50\u5F00\u793A2\u518C\uFF5C\u9644\u56FE\u3001\u97F3\u9891"), makeCaxlFixedItem("\u5386\u5E74\u6CD5\u4F1A\uFF5C\u97F3\u3001\u6587", "#/1/f/312") ].filter(Boolean); } return children; } async function organizeCaxlTopDirectoryChildren(homeIndex, fid, rawChildren) { let children = Array.isArray(rawChildren) ? rawChildren.slice() : []; if (homeIndex >= 0 && homeIndex <= 2) { return curateCaxlHomeChildren(homeIndex, children); } if (homeIndex === 3) { try { const prepared = await prepareFlattenedHomeChildren(1, { fid }); return prepared.length ? prepared.slice() : children; } catch { return children; } } if (homeIndex === 4) { return children.filter(item => !normalizeCaxlName(item && item.name).includes(normalizeCaxlName("\u5FC3\u7075\u767E\u79D1"))); } return children; } async function loadHomeSite(site) { const box = document.getElementById(`home-site-${site}`); if (!box) return; try { const response = await fetch(`${API_BASE}/api/nav.php?s=${site}`); const data = await response.json(); if (!data.ok) { throw new Error("Navigation failed"); } let children = data.children || []; if (site === 2) { children = children.slice(1); } if (site === 1) { const hiddenHomeCategories = [ "\u5FC3\u7075\u767E\u79D1", "\u89C6\u9891\u70B9\u64AD", "\u97F3\u9891\u70B9\u64AD", "\u5404\u7C7B\u7545\u542C\u5408\u96C6", "\u89C6\u9891\u8D44\u6599", "\u6148\u7231\u5FC3\u7075\u5176\u4ED6\u5E73\u53F0" ]; children = children.filter(item => { const name = String(item && item.name || "").trim(); const normalizedName = name.replace(/[\s\u00B7\u30FB\u2014_\-\uFF5C|/&\uFF0B+\u3001\uFF0C,]+/g, ""); const isHiddenExact = hiddenHomeCategories.some(keyword => normalizedName.includes(keyword.replace(/[\s\u00B7\u30FB\u2014_\-\uFF5C|/&\uFF0B+\u3001\uFF0C,]+/g, ""))); const isGroupQaPractice = normalizedName.includes("\u8FDB\u7FA4") || (normalizedName.includes("\u7B54\u7591") && normalizedName.includes("\u5171\u4FEE")); return !isHiddenExact && !isGroupQaPractice; }); } if (site === 1) { const caxlHomeDisplayNames = [ (IS_RENDER ? "\u5165\u95E8\uFF5C\u535A\u5BA2\uFF5C\u5206\u4EAB\uFF5C\u6253\u5370\uFF5C\u5E94\u7528" : "\u5165\u95E8\uFF5C\u535A\u5BA2\uFF5C\u5206\u4EAB"), "\u6BCF\u65E5\u81EA\u4FEE\uFF5C\u5F00\u793A\u7CBE\u9009\uFF5C\u5E08\u7236\u8BF4\u6545\u4E8B", "\u767D\u8BDD\u4F5B\u6CD5\uFF5C\u5171\u4FEE\u8BFE\u4EF6\uFF5C\u6CD5\u4F1A", "\u5929\u5730\u6E38\uFF5C\u83E9\u8428\u5F00\u793A", "\u5404\u7C7B\u4E13\u9898\u5927\u5168", "English\u82F1\u6587\u8D44\u6599", "APP\u9632\u5931\u8054" ]; children = children.map((item, index) => ({ ...item, name: caxlHomeDisplayNames[index] || item.name })); } box.innerHTML = children.map((item, index) => { if (site === 1 && index === 6) { return ` <div class="home-category"> <a id="home-app-direct-link" class="home-category-head home-category-direct" href="${escapeHtml(normalizeLegacyDestination(item.homeFinalUrl || item.url, site, false))}" > <span>${escapeHtml(item.name)}</span> <span class="home-toggle-arrow">\u203A</span> </a> </div> `; } return ` <div class="home-category"> <button class="home-category-head" onclick="toggleHomeCategory(${site}, ${item.fid}, this, ${index})" > <span>${escapeHtml(item.name)}</span> <span class="home-toggle-arrow">\u203A</span> </button> <div id="home-sub-${site}-${item.fid}" class="home-sub-list" ></div> </div> `; }).join(""); if (site === 1) { const runSpecialPrepare = () => { const travelItem = children[3]; if (travelItem && Number(travelItem.fid)) { prepareFlattenedHomeChildren(site, travelItem).catch(() => []); } const appItem = children[6]; if (appItem) { resolveFinalHomeUrl(site, appItem) .then(finalUrl => { if (!finalUrl) return; appItem.homeFinalUrl = finalUrl; const link = document.getElementById("home-app-direct-link"); if (link) { link.setAttribute("href", finalUrl); } }) .catch(() => { }); } }; if ("requestIdleCallback" in window) { window.requestIdleCallback(runSpecialPrepare, { timeout: 1200 }); } else { window.setTimeout(runSpecialPrepare, 0); } } scheduleHomeSubPreload(site, children); if (IS_RENDER) { setRenderHomeCache(site, box.innerHTML); setTimeout(scheduleRenderPostPrefetch, 500); setTimeout(scheduleRenderStaticPrefetch, 650); } } catch (error) { console.error("HOME SITE ERROR:", site, error); box.innerHTML = ` <div class="home-small-loading"> \u76EE\u5F55\u52A0\u8F7D\u5931\u8D25 </div> `; } } async function toggleHomeCategory(site, fid, button, homeIndex = -1) { const panel = document.getElementById(`home-sub-${site}-${fid}`); if (!panel) return; if (panel.classList.contains("open")) { panel.classList.remove("open"); button.classList.remove("open"); return; } const anchorTop = button.getBoundingClientRect().top; const library = button.closest(".home-library"); if (library) { library .querySelectorAll(".home-sub-list.open") .forEach(other => { other.classList.remove("open"); }); library .querySelectorAll(".home-category-head.open") .forEach(other => { other.classList.remove("open"); }); } button.classList.add("open"); panel.classList.add("open"); requestAnimationFrame(() => { const currentTop = button.getBoundingClientRect().top; const delta = currentTop - anchorTop; if (Math.abs(delta) > 1) { window.scrollBy({ top: delta, left: 0, behavior: "auto" }); } }); if (panel.dataset.loaded === "1") { return; } if (!(Number(site) === 1 && homeIndex === 3)) { panel.innerHTML = ` <div class="home-sub-loading"> \u6B63\u5728\u8BFB\u53D6\u2026\u2026 </div> `; } try { const data = await fetchHomeSubData(site, fid); let subChildren = Array.isArray(data.children) ? data.children.slice() : []; if (Number(site) === 1) { const normalizeHomeName = value => String(value || "") .replace(/[\s\u00B7\u30FB\u2014_\-\uFF5C|/&\uFF0B+\u3001\uFF0C,\uFF08\uFF09()\u3010\u3011\[\]]+/g, "") .trim(); if (homeIndex >= 0 && homeIndex <= 2) { subChildren = curateCaxlHomeChildren(homeIndex, subChildren); } else if (homeIndex === 3) { const prepared = await prepareFlattenedHomeChildren(site, { fid }); if (prepared.length) { subChildren = prepared.slice(); } } else if (homeIndex === 4) { subChildren = subChildren.filter(item => { const name = normalizeHomeName(item && item.name); return !name.includes(normalizeHomeName("\u5FC3\u7075\u767E\u79D1")); }); } } if (subChildren.length) { panel.innerHTML = subChildren.map(item => ` <a class="home-sub-row" href="${escapeHtml(normalizeLegacyDestination(item.url, site, false))}" > <span>${escapeHtml(item.name)}</span> <span class="home-sub-arrow">\u203A</span> </a> `).join(""); } else { panel.innerHTML = ` <a class="home-sub-row" href="#/${site}/f/${fid}" > <span>\u8FDB\u5165\u6B64\u76EE\u5F55</span> <span class="home-sub-arrow">\u203A</span> </a> `; } panel.dataset.loaded = "1"; if (IS_RENDER) setTimeout(scheduleRenderPostPrefetch, 250); } catch (error) { console.error("HOME SUB ERROR:", site, fid, error); panel.innerHTML = ` <div class="home-sub-loading"> \u76EE\u5F55\u52A0\u8F7D\u5931\u8D25 </div> `; } } async function renderSite(site) { const app = document.getElementById("app"); app.innerHTML = loadingPage("\u6B63\u5728\u8BFB\u53D6\u76EE\u5F55\u2026\u2026"); try { const response = await fetch(`${API_BASE}/api/nav.php?s=${site}`); const data = await response.json(); if (!data.ok) { throw new Error("Navigation failed"); } if (site === 1) { await renderCaxlTop(data); } else { await renderEncyclopediaTop(site, data); } } catch (error) { console.error(error); app.innerHTML = errorPage("\u76EE\u5F55\u52A0\u8F7D\u5931\u8D25"); } } async function renderCaxlTop(data) { const app = document.getElementById("app"); let children = renameCaxlRootChildren(data.children || []); try { const prepared = await getCaxlRootView(); if (prepared.length) { children = prepared; } } catch { } app.innerHTML = ` <main class="page"> ${topBar(1, "\u8D44\u6599\u96C6\u9996\u9875", "#/")} <section class="page-heading"> <h1>\u6148\u7231\u5FC3\u7075</h1> </section> <section class="category-list"> ${children.map((item, index) => ` <a class="category-row" href="${escapeHtml(normalizeLegacyDestination(index === 6 ? (item.homeFinalUrl || item.url) : item.url, 1, false))}"> <div class="category-name"> ${escapeHtml(item.name)} </div> <span class="category-arrow"> \u203A </span> </a> `).join("")} </section> </main> `; } async function renderEncyclopediaTop(site, rootData) { const app = document.getElementById("app"); const blocks = await Promise.all(rootData.children.map(async (parent) => { if (parent.redirect) { return { parent, children: [] }; } try { const response = await fetch(`${API_BASE}/api/nav.php?s=${site}&fid=${parent.fid}`); const childData = await response.json(); return { parent, children: childData.ok ? childData.children : [] }; } catch { return { parent, children: [] }; } })); app.innerHTML = ` <main class="page"> ${topBar(site, "\u8D44\u6599\u96C6\u9996\u9875", "#/")} <section class="page-heading"> <h1>${escapeHtml(SITE_NAMES[site])}</h1> <p>\u603B\u76EE\u5F55</p> </section> <section class="overview-list"> ${blocks.map(block => { const parent = block.parent; if (parent.redirect) { return ` <a class="overview-direct" href="${escapeHtml(normalizeLegacyDestination(parent.url, site, false))}"> <span> ${escapeHtml(parent.name)} </span> <span>\u203A</span> </a> `; } return ` <div class="overview-block"> <a class="overview-heading" href="${escapeHtml(normalizeLegacyDestination(parent.url, site, false))}"> <span> ${escapeHtml(parent.name)} </span> <span>\u203A</span> </a> ${block.children.length ? ` <div class="overview-children"> ${block.children.map(child => ` <a class="overview-child" href="${escapeHtml(normalizeLegacyDestination(child.url, site, false))}"> <span> ${escapeHtml(child.name)} </span> <span>\u203A</span> </a> `).join("")} </div> ` : ""} </div> `; }).join("")} </section> </main> `; } async function renderDirectory(site, fid) { const app = document.getElementById("app"); app.innerHTML = loadingPage("\u6B63\u5728\u8BFB\u53D6\u8D44\u6599\u2026\u2026"); try { const response = await fetch(`${API_BASE}/api/nav.php?s=${site}&fid=${fid}`); const data = await response.json(); if (!data.ok) { throw new Error("Directory failed"); } const parentUrl = data.parent_fid > 0 ? `#/${site}/f/${data.parent_fid}` : `#/${site}`; let viewChildren = Array.isArray(data.children) ? data.children : []; let viewCurrentName = data.current ? data.current.name : data.site_name; if (Number(site) === 1) { try { const rootChildren = await getCaxlRootView(); const homeIndex = rootChildren.findIndex(item => Number(item && item.fid) === Number(fid)); if (homeIndex >= 0) { viewCurrentName = rootChildren[homeIndex].name; viewChildren = await organizeCaxlTopDirectoryChildren(homeIndex, fid, viewChildren); } } catch { } } app.innerHTML = ` <main class="page"> ${topBar(site, "\u8FD4\u56DE\u4E0A\u4E00\u7EA7", parentUrl)} <section class="page-heading"> <h1> ${escapeHtml(viewCurrentName)} </h1> ${data.current && Number(data.current.threads) > 0 ? ` <p> ${escapeHtml(data.current.threads)} \u4E2A\u4E3B\u9898 </p> ` : ""} </section> ${viewChildren.length ? ` <section class="directory-section"> <div class="section-heading"> \u76EE\u5F55 </div> <div class="directory-list"> ${viewChildren.map(item => ` <a class="directory-row" href="${escapeHtml(normalizeLegacyDestination(item.url, site, false))}"> <div class="directory-main"> <div class="directory-name"> ${escapeHtml(item.name)} </div> ${!item.redirect && Number(item.threads) > 0 ? ` <div class="directory-meta"> ${escapeHtml(item.threads)} \u4E2A\u4E3B\u9898 </div> ` : ""} </div> <span class="directory-arrow"> \u203A </span> </a> `).join("")} </div> </section> ` : ""} ${data.threads.length ? ` <section class="thread-section"> <div class="section-heading"> \u4E3B\u9898 </div> <div class="thread-list"> ${data.threads.map(thread => ` <a class="thread-row" href="#/${site}/${thread.tid}"> <div class="thread-main"> <div class="thread-title"> ${escapeHtml(thread.subject)} </div> <div class="thread-meta"> ${escapeHtml(thread.author)} ${thread.dateline ? ` \u00B7 ${formatDate(thread.dateline)}` : ""} ${thread.views ? ` \u00B7 \u6D4F\u89C8 ${escapeHtml(thread.views)}` : ""} </div> </div> <span class="thread-arrow"> \u203A </span> </a> `).join("")} </div> </section> ` : ""} ${!viewChildren.length && !data.threads.length ? ` <div class="empty-card"> \u8FD9\u91CC\u6682\u65F6\u6CA1\u6709\u8D44\u6599 </div> ` : ""} </main> `; } catch (error) { console.error(error); app.innerHTML = errorPage("\u76EE\u5F55\u52A0\u8F7D\u5931\u8D25"); } } function isDirectMediaUrl(value) { const url = String(value || "").trim(); return /\.(mp3|m4a|aac|wav|ogg|oga|mp4|m4v|webm)(?:[?#]|$)/i .test(url); } function findLegacyPlaylistList(root) { if (!root) return null; const lists = Array.from(root.querySelectorAll("ul, ol")); const candidates = lists .map(list => { const mediaLinks = Array.from(list.querySelectorAll("a[href]")).filter(link => isDirectMediaUrl(link.getAttribute("href"))); return { list, mediaLinks }; }) .filter(item => item.mediaLinks.length >= 2) .sort((a, b) => b.mediaLinks.length - a.mediaLinks.length); return candidates.length ? candidates[0] : null; } function hideBrokenLegacyPlayerControls(root, playlistList) { if (!root) return; const playLink = Array.from(root.querySelectorAll("a, button")).find(el => /play\s*\/\s*pause/i.test((el.textContent || "").trim())); if (!playLink) return; let node = playLink; for (let i = 0; i < 7; i += 1) { const parent = node.parentElement; if (!parent || parent === root || (playlistList && parent.contains(playlistList))) { break; } const text = (parent.textContent || "") .replace(/\s+/g, " ") .trim() .toLowerCase(); if (text.includes("play / pause") && text.includes("volume") && text.includes("menu") && text.length < 600) { parent.classList.add("legacy-player-controls-hidden"); return; } node = parent; } playLink.classList.add("legacy-player-controls-hidden"); } function formatNativeAudioTime(value) { const seconds = Number.isFinite(Number(value)) ? Math.max(0, Number(value)) : 0; const mins = Math.floor(seconds / 60); const secs = Math.floor(seconds % 60); return (String(mins) + ":" + String(secs).padStart(2, "0")); } function initNativeLegacyPlaylist(root) { if (!root) return false; if (root.querySelector(".native-audio-playlist")) { return true; } const found = findLegacyPlaylistList(root); if (!found) return false; const { list, mediaLinks } = found; hideBrokenLegacyPlayerControls(root, list); const items = mediaLinks.map((link, index) => ({ index, url: link.getAttribute("href") || "", title: (link.textContent || "") .replace(/\s+/g, " ") .trim() || `\u7B2C ${index + 1} \u9879` })); if (!items.length) return false; list.classList.add("native-audio-original-list-hidden"); const wrapper = document.createElement("section"); wrapper.className = "native-audio-playlist"; wrapper.innerHTML = ` <div class="native-audio-bar"> <button type="button" class="native-audio-main-play" aria-label="\u64AD\u653E\u6216\u6682\u505C" > \u25B6 </button> <div class="native-audio-center"> <div class="native-audio-current-title"></div> <div class="native-audio-progress-row"> <span class="native-audio-current-time">0:00</span> <input class="native-audio-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="\u64AD\u653E\u8FDB\u5EA6" > <span class="native-audio-duration">0:00</span> </div> </div> <button type="button" class="native-audio-next" aria-label="\u4E0B\u4E00\u9996" > \u25B6| </button> <button type="button" class="native-audio-menu" aria-label="\u64AD\u653E\u5217\u8868" > \u2630 </button> </div> <audio class="native-audio-element" preload="metadata" ></audio> <div class="native-audio-list"></div> `; list.parentNode.insertBefore(wrapper, list); const audio = wrapper.querySelector(".native-audio-element"); const playBtn = wrapper.querySelector(".native-audio-main-play"); const nextBtn = wrapper.querySelector(".native-audio-next"); const menuBtn = wrapper.querySelector(".native-audio-menu"); const titleEl = wrapper.querySelector(".native-audio-current-title"); const currentTimeEl = wrapper.querySelector(".native-audio-current-time"); const durationEl = wrapper.querySelector(".native-audio-duration"); const progress = wrapper.querySelector(".native-audio-progress"); const listBox = wrapper.querySelector(".native-audio-list"); let currentIndex = 0; items.forEach(item => { const row = document.createElement("div"); row.className = "native-audio-row"; row.dataset.index = String(item.index); row.innerHTML = ` <span class="native-audio-row-lotus" aria-hidden="true" ></span> <button type="button" class="native-audio-row-title" > ${escapeHtml(item.title)} </button> <span class="native-audio-row-controls"> <button type="button" class="native-audio-row-play" aria-label="\u64AD\u653E" > \u25B6 </button> <a class="native-audio-row-download" href="${escapeHtml(renderSafeLocalUrl(item.url))}" download aria-label="\u4E0B\u8F7D" > \u21E9 </a> </span> `; listBox.appendChild(row); }); const getRows = () => Array.from(listBox.querySelectorAll(".native-audio-row")); const updateIcons = () => { getRows().forEach((row, index) => { row.classList.toggle("active", index === currentIndex); const btn = row.querySelector(".native-audio-row-play"); if (btn) { btn.textContent = (index === currentIndex && audio && !audio.paused) ? "\u275A\u275A" : "\u25B6"; } }); if (playBtn) { playBtn.textContent = audio && !audio.paused ? "\u275A\u275A" : "\u25B6"; } }; const selectItem = (index, shouldPlay = false) => { if (!audio || !items.length) return; if (index < 0) { index = items.length - 1; } if (index >= items.length) { index = 0; } currentIndex = index; const item = items[currentIndex]; if (titleEl) { titleEl.textContent = item.title; } if (audio.getAttribute("src") !== item.url) { audio.src = item.url; audio.load(); } if (shouldPlay) { audio.play().catch(() => { }); } updateIcons(); }; getRows().forEach((row, index) => { row .querySelector(".native-audio-row-title") ?.addEventListener("click", () => { selectItem(index, true); }); row .querySelector(".native-audio-row-play") ?.addEventListener("click", () => { if (index === currentIndex && audio && !audio.paused) { audio.pause(); } else { selectItem(index, true); } }); }); playBtn?.addEventListener("click", () => { if (!audio) return; if (!audio.src) { selectItem(currentIndex, true); return; } if (audio.paused) { audio.play().catch(() => { }); } else { audio.pause(); } }); nextBtn?.addEventListener("click", () => { selectItem(currentIndex + 1, true); }); menuBtn?.addEventListener("click", () => { listBox.scrollIntoView({ behavior: "smooth", block: "start" }); }); progress?.addEventListener("input", () => { if (!audio || !Number.isFinite(audio.duration) || audio.duration <= 0) { return; } audio.currentTime = (Number(progress.value) / 100) * audio.duration; }); audio?.addEventListener("loadedmetadata", () => { if (durationEl) { durationEl.textContent = formatNativeAudioTime(audio.duration); } }); audio?.addEventListener("timeupdate", () => { if (currentTimeEl) { currentTimeEl.textContent = formatNativeAudioTime(audio.currentTime); } if (progress && Number.isFinite(audio.duration) && audio.duration > 0) { progress.value = String((audio.currentTime / audio.duration) * 100); } }); audio?.addEventListener("play", updateIcons); audio?.addEventListener("pause", updateIcons); audio?.addEventListener("ended", () => { selectItem(currentIndex + 1, true); }); selectItem(0, false); return true; } function restoreDailyStudyInteractivity(root, rawMessage, subject = "") { if (!root) return; const title = String(subject || ""); const raw = String(rawMessage || ""); const looksLikeDailyStudy = /\u6BCF\u65E5\u81EA\u4FEE|\u81EA\u4FEE\+\u7559\u8A00\u677F|\u4ECA\u65E5\u81EA\u4FEE\u5185\u5BB9|\u7248\u5757\u5206\u5E03/.test(title + " " + raw); if (!looksLikeDailyStudy) return; const template = document.createElement("template"); template.innerHTML = raw; const scripts = Array.from(template.content.querySelectorAll("script")); scripts.forEach((node, index) => { if (node.getAttribute("src")) { return; } let code = String(node.textContent || "").trim(); if (!code) return; const lower = code.toLowerCase(); const blocked = [ "dify", "my-chat", "chatwrapper", "playlist", "play / pause", "playpause", "volume", ".mp3", ".mp4", "audio.", "new audio", "install.js", "alert.js", "end.html", "document.write", "window.location", "location.href" ].some(word => lower.includes(word)); if (blocked) return; const looksLikeUiScript = [ "getelementbyid", "queryselector", "addeventlistener", "classlist", "style.display", "scrollintoview", "scrollto", "toggle", "hidden", "panel", "section", "content" ].some(word => lower.includes(word)); if (!looksLikeUiScript) return; const runScript = source => { const script = document.createElement("script"); script.type = "text/javascript"; script.dataset.dailyStudyUi = String(index); script.textContent = source; document.body.appendChild(script); script.remove(); }; try { runScript(code); } catch (error) { try { code = code .replace(/\bconst\b/g, "var") .replace(/\blet\b/g, "var"); runScript(code); } catch (fallbackError) { console.warn("DAILY STUDY UI SCRIPT SKIPPED:", fallbackError); } } }); } async function restoreSpecialCalendarScripts(rawMessage, tid) { if (Number(tid) !== 56577) { return; } const template = document.createElement("template"); template.innerHTML = String(rawMessage || ""); const scripts = Array.from(template.content.querySelectorAll("script")); for (const node of scripts) { const src = String(node.getAttribute("src") || "").trim(); const code = String(node.textContent || ""); const checkText = `${src}\n${code}`.toLowerCase(); if (checkText.includes("dify") || checkText.includes("my-chat") || checkText.includes("install.js") || checkText.includes("alert.js") || checkText.includes("end.html") || checkText.includes("play / pause") || checkText.includes("playlist")) { continue; } await new Promise(resolve => { const script = document.createElement("script"); if (src) { script.src = src; script.async = false; script.onload = () => { script.remove(); resolve(); }; script.onerror = () => { console.warn("CALENDAR SCRIPT LOAD FAILED:", src); script.remove(); resolve(); }; document.body.appendChild(script); return; } try { script.textContent = code; document.body.appendChild(script); } catch (error) { console.warn("CALENDAR SCRIPT FAILED:", error); } finally { script.remove(); resolve(); } }); } } function getViewStatsUid() {
+   makeCaxlFixedItem("\u5982\u4F55\u5224\u65AD\u5171\u4FEE\u5982\u7406\u5982\u6CD5", "/fofa/bbs/forum.php?mod=viewthread&tid=56619&fromuid=42")
+ ] ].filter(Boolean); } if (homeIndex === 1) { const hiddenWords = [ "\u8282\u76EE\u901F\u9012", "\u5FC3\u7075\u767E\u79D1", "\u6700\u5F3A\u641C\u7D22" ]; const base = children.filter(item => { const name = normalizeCaxlName(item && item.name); return !hiddenWords.some(word => name.includes(normalizeCaxlName(word))); }).slice(0, 5); const names = [ "\u6BCF\u65E5\u81EA\u4FEE\uFF5C\u6700\u65B0\u53D1\u5E03\uFF5C\u6700\u8FD1\u5927\u65E5\u5B50", "\u5F00\u793A\u7CBE\u9009\uFF5C\u8054\u8C0A\u4F1A\uFF5C\u5C0F\u5999\u8A00\uFF5C\u6CBB\u6108\u7CFB\uFF5C\u70ED\u95E8\u5408\u96C6", "\u5E08\u7236\u8BF4\u4F5B\u9640\u6545\u4E8B\uFF08\u516881\u4E2A\uFF09", "\u5362\u7237\u7237\u8BB2\u6545\u4E8B\uFF5C\u6CD5\u4F1A\u6545\u4E8B\uFF082415\uFF09", "\u7F51\u76D8\u4E0B\u8F7D" ]; return [50,49,48,152,187].map((fid,index) => fromFid(children,fid,names[index])).filter(Boolean); } if (homeIndex === 2) { return [ makeCaxlFixedItem("\u767D\u8BDD\u4F5B\u6CD5\uFF5C\u4E3A\u4EC0\u4E48\u770B", "#/1/44905"), fromFid(children, 561, "\u767D\u8BDD\u4F5B\u6CD5\uFF5C\u4E66\u7C4D\u7CBE\u4FEE"), fromFid(children, 186, "\u767D\u8BDD\u4F5B\u6CD5\uFF5C\u6DF1\u5EA6\u4E13\u9898"), fromFid(children, 359, "\u6BCF\u65E5\u4F5B\u8A00\u4F5B\u8BED"), fromFid(children, 157, "\u767D\u8BDD\u4F5B\u6CD5\u89C6\u9891"), fromFid(children, 179, "\u5E7F\u64AD\u8BB2\u5EA7\u89C6\u9891"), fromFid(children, 44, "\u5E7F\u64AD\u8BB2\u5EA71-2\u518C\uFF5C\u7761\u524D\u4E00\u542C"), fromFid(children, 58, "\u767D\u8BDD\u4E66\u7C4D1-12\u518C\uFF5C\u7F8E\u56FE\u7B14\u8BB0"), makeCaxlFixedItem("\u7B14\u8BB0|\u4F5B\u8A00\u4F5B\u8BED\u63D0\u53D6", "#/1/f/189"), makeCaxlFixedItem("\u6709\u58F0\u4E66\u3010\u767D\u8BDDFF\u3011", "/fofa/baihua/mp3/books/?tim=1788856471161"), makeCaxlFixedItem("3\u4E07\u4F5B\u8A00\u4F5B\u8BED\u7F8E\u56FE-\u53EF\u622A\u5C4F\u6216\u4E0B\u8F7D\u4FDD\u5B58", "#/1/f/61"), fromFid(children, 60, "\u535A\u5BA2\u767D\u8BDD\u4F5B\u6CD5\u8BB2\u8FF0\u4E8E\u89C2\u97F3\u5802"), fromFid(children, 335, "\u5F1F\u5B50\u5F00\u793A2\u518C\uFF5C\u9644\u56FE\u3001\u97F3\u9891"), makeCaxlFixedItem("\u5386\u5E74\u6CD5\u4F1A\uFF5C\u97F3\u3001\u6587", "#/1/f/312") ].filter(Boolean); } return children; } async function organizeCaxlTopDirectoryChildren(homeIndex, fid, rawChildren) { let children = Array.isArray(rawChildren) ? rawChildren.slice() : []; if (homeIndex >= 0 && homeIndex <= 2) { return curateCaxlHomeChildren(homeIndex, children); } if (homeIndex === 3) { try { const prepared = await prepareFlattenedHomeChildren(1, { fid }); return prepared.length ? prepared.slice() : children; } catch { return children; } } if (homeIndex === 4) { return children.filter(item => !normalizeCaxlName(item && item.name).includes(normalizeCaxlName("\u5FC3\u7075\u767E\u79D1"))); } return children; } async function loadHomeSite(site) {
+  const box = document.getElementById(`home-site-${site}`);
+  if (!box) return;
+  if (site === 1) { renderCaxlHomeMenu(box); return; }
+  try {
+    const response = await fetch(`${API_BASE}/api/nav.php?s=${site}`);
+    const data = await response.json();
+    if (!data.ok) throw new Error("Navigation failed");
+    let children = data.children || [];
+    if (site === 2) children = children.slice(1);
+    box.innerHTML = children.map((item, index) => ` <div class="home-category"> <button class="home-category-head" onclick="toggleHomeCategory(${site}, ${item.fid}, this, ${index})" > <span>${escapeHtml(item.name)}</span> <span class="home-toggle-arrow">\u203A</span> </button> <div id="home-sub-${site}-${item.fid}" class="home-sub-list" ></div> </div> `).join("");
+    scheduleHomeSubPreload(site, children);
+    if (IS_RENDER) { setRenderHomeCache(site, box.innerHTML); setTimeout(scheduleRenderPostPrefetch, 500); setTimeout(scheduleRenderStaticPrefetch, 650); }
+  } catch (error) {
+    console.error("HOME SITE ERROR:", site, error);
+    box.innerHTML = ` <div class="home-small-loading"> \u76EE\u5F55\u52A0\u8F7D\u5931\u8D25 </div> `;
+  }
+}
+async function toggleHomeCategory(site, fid, button, homeIndex = -1) { const panel = document.getElementById(`home-sub-${site}-${fid}`); if (!panel) return; if (panel.classList.contains("open")) { panel.classList.remove("open"); button.classList.remove("open"); return; } const anchorTop = button.getBoundingClientRect().top; const library = button.closest(".home-library"); if (library) { library .querySelectorAll(".home-sub-list.open") .forEach(other => { other.classList.remove("open"); }); library .querySelectorAll(".home-category-head.open") .forEach(other => { other.classList.remove("open"); }); } button.classList.add("open"); panel.classList.add("open"); requestAnimationFrame(() => { const currentTop = button.getBoundingClientRect().top; const delta = currentTop - anchorTop; if (Math.abs(delta) > 1) { window.scrollBy({ top: delta, left: 0, behavior: "auto" }); } }); if (panel.dataset.loaded === "1") { return; }
+  if (Number(site) === 1) {
+    const group = CAXL_HOME_GROUPS.find(group => group.fid === Number(fid) && (group.items || group.sections));
+    if (group) {
+      panel.innerHTML = renderCaxlFixedGroup(group);
+      panel.dataset.loaded = "1";
+      if (IS_RENDER) setTimeout(scheduleRenderPostPrefetch, 250);
+      return;
+    }
+  }
+ if (!(Number(site) === 1 && homeIndex === 3)) { panel.innerHTML = ` <div class="home-sub-loading"> \u6B63\u5728\u8BFB\u53D6\u2026\u2026 </div> `; } try { const data = await fetchHomeSubData(site, fid); let subChildren = Array.isArray(data.children) ? data.children.slice() : []; if (Number(site) === 1) { const normalizeHomeName = value => String(value || "") .replace(/[\s\u00B7\u30FB\u2014_\-\uFF5C|/&\uFF0B+\u3001\uFF0C,\uFF08\uFF09()\u3010\u3011\[\]]+/g, "") .trim(); if (homeIndex >= 0 && homeIndex <= 2) { subChildren = curateCaxlHomeChildren(homeIndex, subChildren); } else if (homeIndex === 3) { const prepared = await prepareFlattenedHomeChildren(site, { fid }); if (prepared.length) { subChildren = prepared.slice(); } } else if (homeIndex === 4) { subChildren = subChildren.filter(item => { const name = normalizeHomeName(item && item.name); return !name.includes(normalizeHomeName("\u5FC3\u7075\u767E\u79D1")); }); } } if (subChildren.length) { panel.innerHTML = subChildren.map(item => ` <a class="home-sub-row" href="${escapeHtml(normalizeLegacyDestination(item.url, site, false))}" > <span>${escapeHtml(item.name)}</span> <span class="home-sub-arrow">\u203A</span> </a> `).join(""); } else { panel.innerHTML = ` <a class="home-sub-row" href="#/${site}/f/${fid}" > <span>\u8FDB\u5165\u6B64\u76EE\u5F55</span> <span class="home-sub-arrow">\u203A</span> </a> `; } panel.dataset.loaded = "1"; if (IS_RENDER) setTimeout(scheduleRenderPostPrefetch, 250); } catch (error) { console.error("HOME SUB ERROR:", site, fid, error); panel.innerHTML = ` <div class="home-sub-loading"> \u76EE\u5F55\u52A0\u8F7D\u5931\u8D25 </div> `; } } async function renderSite(site) { const app = document.getElementById("app"); app.innerHTML = loadingPage("\u6B63\u5728\u8BFB\u53D6\u76EE\u5F55\u2026\u2026"); try { const response = await fetch(`${API_BASE}/api/nav.php?s=${site}`); const data = await response.json(); if (!data.ok) { throw new Error("Navigation failed"); } if (site === 1) { await renderCaxlTop(data); } else { await renderEncyclopediaTop(site, data); } } catch (error) { console.error(error); app.innerHTML = errorPage("\u76EE\u5F55\u52A0\u8F7D\u5931\u8D25"); } } async function renderCaxlTop(data) {
+  ensureHomeHierarchyStyles();
+  const app = document.getElementById("app");
+  app.innerHTML = ` <main class="page home-page"> ${topBar(1, "\u8D44\u6599\u96C6\u9996\u9875", "#/")} <section class="page-heading"><h1>\u6148\u7231\u5FC3\u7075</h1></section> <section class="home-library"><div id="home-site-1" class="home-library-body"></div></section> </main> `;
+  const box = document.getElementById("home-site-1");
+  if (box) renderCaxlHomeMenu(box);
+}
+async function renderEncyclopediaTop(site, rootData) { const app = document.getElementById("app"); const blocks = await Promise.all(rootData.children.map(async (parent) => { if (parent.redirect) { return { parent, children: [] }; } try { const response = await fetch(`${API_BASE}/api/nav.php?s=${site}&fid=${parent.fid}`); const childData = await response.json(); return { parent, children: childData.ok ? childData.children : [] }; } catch { return { parent, children: [] }; } })); app.innerHTML = ` <main class="page"> ${topBar(site, "\u8D44\u6599\u96C6\u9996\u9875", "#/")} <section class="page-heading"> <h1>${escapeHtml(SITE_NAMES[site])}</h1> <p>\u603B\u76EE\u5F55</p> </section> <section class="overview-list"> ${blocks.map(block => { const parent = block.parent; if (parent.redirect) { return ` <a class="overview-direct" href="${escapeHtml(normalizeLegacyDestination(parent.url, site, false))}"> <span> ${escapeHtml(parent.name)} </span> <span>\u203A</span> </a> `; } return ` <div class="overview-block"> <a class="overview-heading" href="${escapeHtml(normalizeLegacyDestination(parent.url, site, false))}"> <span> ${escapeHtml(parent.name)} </span> <span>\u203A</span> </a> ${block.children.length ? ` <div class="overview-children"> ${block.children.map(child => ` <a class="overview-child" href="${escapeHtml(normalizeLegacyDestination(child.url, site, false))}"> <span> ${escapeHtml(child.name)} </span> <span>\u203A</span> </a> `).join("")} </div> ` : ""} </div> `; }).join("")} </section> </main> `; } async function renderDirectory(site, fid) { const app = document.getElementById("app"); app.innerHTML = loadingPage("\u6B63\u5728\u8BFB\u53D6\u8D44\u6599\u2026\u2026"); try { const response = await fetch(`${API_BASE}/api/nav.php?s=${site}&fid=${fid}`); const data = await response.json(); if (!data.ok) { throw new Error("Directory failed"); } const parentUrl = data.parent_fid > 0 ? `#/${site}/f/${data.parent_fid}` : `#/${site}`; let viewChildren = Array.isArray(data.children) ? data.children : []; let viewCurrentName = data.current ? data.current.name : data.site_name; if (Number(site) === 1) { try { const rootChildren = await getCaxlRootView(); const rootItem = rootChildren.find(item => Number(item && item.fid) === Number(fid)); const homeIndex = CAXL_LEGACY_ROOT_FIDS.indexOf(Number(fid)); if (rootItem && homeIndex >= 0) { viewCurrentName = rootItem.name; viewChildren = await organizeCaxlTopDirectoryChildren(homeIndex, fid, viewChildren); } } catch { } } app.innerHTML = ` <main class="page"> ${topBar(site, "\u8FD4\u56DE\u4E0A\u4E00\u7EA7", parentUrl)} <section class="page-heading"> <h1> ${escapeHtml(viewCurrentName)} </h1> ${data.current && Number(data.current.threads) > 0 ? ` <p> ${escapeHtml(data.current.threads)} \u4E2A\u4E3B\u9898 </p> ` : ""} </section> ${viewChildren.length ? ` <section class="directory-section"> <div class="section-heading"> \u76EE\u5F55 </div> <div class="directory-list"> ${viewChildren.map(item => ` <a class="directory-row" href="${escapeHtml(normalizeLegacyDestination(item.url, site, false))}"> <div class="directory-main"> <div class="directory-name"> ${escapeHtml(item.name)} </div> ${!item.redirect && Number(item.threads) > 0 ? ` <div class="directory-meta"> ${escapeHtml(item.threads)} \u4E2A\u4E3B\u9898 </div> ` : ""} </div> <span class="directory-arrow"> \u203A </span> </a> `).join("")} </div> </section> ` : ""} ${data.threads.length ? ` <section class="thread-section"> <div class="section-heading"> \u4E3B\u9898 </div> <div class="thread-list"> ${data.threads.map(thread => ` <a class="thread-row" href="#/${site}/${thread.tid}"> <div class="thread-main"> <div class="thread-title"> ${escapeHtml(thread.subject)} </div> <div class="thread-meta"> ${escapeHtml(thread.author)} ${thread.dateline ? ` \u00B7 ${formatDate(thread.dateline)}` : ""} ${thread.views ? ` \u00B7 \u6D4F\u89C8 ${escapeHtml(thread.views)}` : ""} </div> </div> <span class="thread-arrow"> \u203A </span> </a> `).join("")} </div> </section> ` : ""} ${!viewChildren.length && !data.threads.length ? ` <div class="empty-card"> \u8FD9\u91CC\u6682\u65F6\u6CA1\u6709\u8D44\u6599 </div> ` : ""} </main> `; } catch (error) { console.error(error); app.innerHTML = errorPage("\u76EE\u5F55\u52A0\u8F7D\u5931\u8D25"); } } function isDirectMediaUrl(value) { const url = String(value || "").trim(); return /\.(mp3|m4a|aac|wav|ogg|oga|mp4|m4v|webm)(?:[?#]|$)/i .test(url); } function findLegacyPlaylistList(root) { if (!root) return null; const lists = Array.from(root.querySelectorAll("ul, ol")); const candidates = lists .map(list => { const mediaLinks = Array.from(list.querySelectorAll("a[href]")).filter(link => isDirectMediaUrl(link.getAttribute("href"))); return { list, mediaLinks }; }) .filter(item => item.mediaLinks.length >= 2) .sort((a, b) => b.mediaLinks.length - a.mediaLinks.length); return candidates.length ? candidates[0] : null; } function hideBrokenLegacyPlayerControls(root, playlistList) { if (!root) return; const playLink = Array.from(root.querySelectorAll("a, button")).find(el => /play\s*\/\s*pause/i.test((el.textContent || "").trim())); if (!playLink) return; let node = playLink; for (let i = 0; i < 7; i += 1) { const parent = node.parentElement; if (!parent || parent === root || (playlistList && parent.contains(playlistList))) { break; } const text = (parent.textContent || "") .replace(/\s+/g, " ") .trim() .toLowerCase(); if (text.includes("play / pause") && text.includes("volume") && text.includes("menu") && text.length < 600) { parent.classList.add("legacy-player-controls-hidden"); return; } node = parent; } playLink.classList.add("legacy-player-controls-hidden"); } function formatNativeAudioTime(value) { const seconds = Number.isFinite(Number(value)) ? Math.max(0, Number(value)) : 0; const mins = Math.floor(seconds / 60); const secs = Math.floor(seconds % 60); return (String(mins) + ":" + String(secs).padStart(2, "0")); } function initNativeLegacyPlaylist(root) { if (!root) return false; if (root.querySelector(".native-audio-playlist")) { return true; } const found = findLegacyPlaylistList(root); if (!found) return false; const { list, mediaLinks } = found; hideBrokenLegacyPlayerControls(root, list); const items = mediaLinks.map((link, index) => ({ index, url: link.getAttribute("href") || "", title: (link.textContent || "") .replace(/\s+/g, " ") .trim() || `\u7B2C ${index + 1} \u9879` })); if (!items.length) return false; list.classList.add("native-audio-original-list-hidden"); const wrapper = document.createElement("section"); wrapper.className = "native-audio-playlist"; wrapper.innerHTML = ` <div class="native-audio-bar"> <button type="button" class="native-audio-main-play" aria-label="\u64AD\u653E\u6216\u6682\u505C" > \u25B6 </button> <div class="native-audio-center"> <div class="native-audio-current-title"></div> <div class="native-audio-progress-row"> <span class="native-audio-current-time">0:00</span> <input class="native-audio-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="\u64AD\u653E\u8FDB\u5EA6" > <span class="native-audio-duration">0:00</span> </div> </div> <button type="button" class="native-audio-next" aria-label="\u4E0B\u4E00\u9996" > \u25B6| </button> <button type="button" class="native-audio-menu" aria-label="\u64AD\u653E\u5217\u8868" > \u2630 </button> </div> <audio class="native-audio-element" preload="metadata" ></audio> <div class="native-audio-list"></div> `; list.parentNode.insertBefore(wrapper, list); const audio = wrapper.querySelector(".native-audio-element"); const playBtn = wrapper.querySelector(".native-audio-main-play"); const nextBtn = wrapper.querySelector(".native-audio-next"); const menuBtn = wrapper.querySelector(".native-audio-menu"); const titleEl = wrapper.querySelector(".native-audio-current-title"); const currentTimeEl = wrapper.querySelector(".native-audio-current-time"); const durationEl = wrapper.querySelector(".native-audio-duration"); const progress = wrapper.querySelector(".native-audio-progress"); const listBox = wrapper.querySelector(".native-audio-list"); let currentIndex = 0; items.forEach(item => { const row = document.createElement("div"); row.className = "native-audio-row"; row.dataset.index = String(item.index); row.innerHTML = ` <span class="native-audio-row-lotus" aria-hidden="true" ></span> <button type="button" class="native-audio-row-title" > ${escapeHtml(item.title)} </button> <span class="native-audio-row-controls"> <button type="button" class="native-audio-row-play" aria-label="\u64AD\u653E" > \u25B6 </button> <a class="native-audio-row-download" href="${escapeHtml(renderSafeLocalUrl(item.url))}" download aria-label="\u4E0B\u8F7D" > \u21E9 </a> </span> `; listBox.appendChild(row); }); const getRows = () => Array.from(listBox.querySelectorAll(".native-audio-row")); const updateIcons = () => { getRows().forEach((row, index) => { row.classList.toggle("active", index === currentIndex); const btn = row.querySelector(".native-audio-row-play"); if (btn) { btn.textContent = (index === currentIndex && audio && !audio.paused) ? "\u275A\u275A" : "\u25B6"; } }); if (playBtn) { playBtn.textContent = audio && !audio.paused ? "\u275A\u275A" : "\u25B6"; } }; const selectItem = (index, shouldPlay = false) => { if (!audio || !items.length) return; if (index < 0) { index = items.length - 1; } if (index >= items.length) { index = 0; } currentIndex = index; const item = items[currentIndex]; if (titleEl) { titleEl.textContent = item.title; } if (audio.getAttribute("src") !== item.url) { audio.src = item.url; audio.load(); } if (shouldPlay) { audio.play().catch(() => { }); } updateIcons(); }; getRows().forEach((row, index) => { row .querySelector(".native-audio-row-title") ?.addEventListener("click", () => { selectItem(index, true); }); row .querySelector(".native-audio-row-play") ?.addEventListener("click", () => { if (index === currentIndex && audio && !audio.paused) { audio.pause(); } else { selectItem(index, true); } }); }); playBtn?.addEventListener("click", () => { if (!audio) return; if (!audio.src) { selectItem(currentIndex, true); return; } if (audio.paused) { audio.play().catch(() => { }); } else { audio.pause(); } }); nextBtn?.addEventListener("click", () => { selectItem(currentIndex + 1, true); }); menuBtn?.addEventListener("click", () => { listBox.scrollIntoView({ behavior: "smooth", block: "start" }); }); progress?.addEventListener("input", () => { if (!audio || !Number.isFinite(audio.duration) || audio.duration <= 0) { return; } audio.currentTime = (Number(progress.value) / 100) * audio.duration; }); audio?.addEventListener("loadedmetadata", () => { if (durationEl) { durationEl.textContent = formatNativeAudioTime(audio.duration); } }); audio?.addEventListener("timeupdate", () => { if (currentTimeEl) { currentTimeEl.textContent = formatNativeAudioTime(audio.currentTime); } if (progress && Number.isFinite(audio.duration) && audio.duration > 0) { progress.value = String((audio.currentTime / audio.duration) * 100); } }); audio?.addEventListener("play", updateIcons); audio?.addEventListener("pause", updateIcons); audio?.addEventListener("ended", () => { selectItem(currentIndex + 1, true); }); selectItem(0, false); return true; } function restoreDailyStudyInteractivity(root, rawMessage, subject = "") { if (!root) return; const title = String(subject || ""); const raw = String(rawMessage || ""); const looksLikeDailyStudy = /\u6BCF\u65E5\u81EA\u4FEE|\u81EA\u4FEE\+\u7559\u8A00\u677F|\u4ECA\u65E5\u81EA\u4FEE\u5185\u5BB9|\u7248\u5757\u5206\u5E03/.test(title + " " + raw); if (!looksLikeDailyStudy) return; const template = document.createElement("template"); template.innerHTML = raw; const scripts = Array.from(template.content.querySelectorAll("script")); scripts.forEach((node, index) => { if (node.getAttribute("src")) { return; } let code = String(node.textContent || "").trim(); if (!code) return; const lower = code.toLowerCase(); const blocked = [ "dify", "my-chat", "chatwrapper", "playlist", "play / pause", "playpause", "volume", ".mp3", ".mp4", "audio.", "new audio", "install.js", "alert.js", "end.html", "document.write", "window.location", "location.href" ].some(word => lower.includes(word)); if (blocked) return; const looksLikeUiScript = [ "getelementbyid", "queryselector", "addeventlistener", "classlist", "style.display", "scrollintoview", "scrollto", "toggle", "hidden", "panel", "section", "content" ].some(word => lower.includes(word)); if (!looksLikeUiScript) return; const runScript = source => { const script = document.createElement("script"); script.type = "text/javascript"; script.dataset.dailyStudyUi = String(index); script.textContent = source; document.body.appendChild(script); script.remove(); }; try { runScript(code); } catch (error) { try { code = code .replace(/\bconst\b/g, "var") .replace(/\blet\b/g, "var"); runScript(code); } catch (fallbackError) { console.warn("DAILY STUDY UI SCRIPT SKIPPED:", fallbackError); } } }); } async function restoreSpecialCalendarScripts(rawMessage, tid) { if (Number(tid) !== 56577) { return; } const template = document.createElement("template"); template.innerHTML = String(rawMessage || ""); const scripts = Array.from(template.content.querySelectorAll("script")); for (const node of scripts) { const src = String(node.getAttribute("src") || "").trim(); const code = String(node.textContent || ""); const checkText = `${src}\n${code}`.toLowerCase(); if (checkText.includes("dify") || checkText.includes("my-chat") || checkText.includes("install.js") || checkText.includes("alert.js") || checkText.includes("end.html") || checkText.includes("play / pause") || checkText.includes("playlist")) { continue; } await new Promise(resolve => { const script = document.createElement("script"); if (src) { script.src = src; script.async = false; script.onload = () => { script.remove(); resolve(); }; script.onerror = () => { console.warn("CALENDAR SCRIPT LOAD FAILED:", src); script.remove(); resolve(); }; document.body.appendChild(script); return; } try { script.textContent = code; document.body.appendChild(script); } catch (error) { console.warn("CALENDAR SCRIPT FAILED:", error); } finally { script.remove(); resolve(); } }); } } function getViewStatsUid() {
   const key = "caxl_view_uid";
   try {
     let uid = localStorage.getItem(key);
