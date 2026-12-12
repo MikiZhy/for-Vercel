@@ -39,6 +39,102 @@ const SITE_NAMES = { 1: "\u6148\u7231\u5FC3\u7075", 2: "\u767E\u79D1\u5168\u96C6
 }
 `; document.head.appendChild(style); } 
 
+// Latest public threads: shared by home and post pages.
+const CAXL_LATEST_TTL = 15 * 60 * 1000;
+const CAXL_LATEST_CACHE_KEY = "caxl_latest_public_v1";
+let caxlLatestCache = null;
+let caxlLatestRequest = null;
+function validateCaxlLatestItems(items) {
+  if (!Array.isArray(items)) throw new Error("Invalid latest list");
+  const seen = new Set();
+  return items.filter(item => {
+    if (!item || Number(item.site) !== 1 || !/^[1-9]\d*$/.test(String(item.tid)) || typeof item.subject !== "string" || seen.has(String(item.tid))) return false;
+    seen.add(String(item.tid));
+    return true;
+  }).slice(0, 50);
+}
+function getCaxlLatestCache() {
+  if (!caxlLatestCache) {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(CAXL_LATEST_CACHE_KEY) || "null");
+      if (saved && Number.isFinite(saved.expires) && saved.expires > Date.now() && saved.expires <= Date.now() + CAXL_LATEST_TTL) {
+        caxlLatestCache = { expires: saved.expires, items: validateCaxlLatestItems(saved.items) };
+      }
+    } catch (_) { /* Storage is optional. */ }
+  }
+  return caxlLatestCache && caxlLatestCache.expires > Date.now() ? caxlLatestCache : null;
+}
+async function fetchCaxlLatest() {
+  const cached = getCaxlLatestCache();
+  if (cached) return cached;
+  if (caxlLatestRequest) return caxlLatestRequest;
+  caxlLatestRequest = (async () => {
+    const response = await fetch(`${API_BASE}/api/latest.php`, { credentials: "same-origin", cache: "no-store" });
+    if (!response.ok) throw new Error("Latest HTTP " + response.status);
+    const data = await response.json();
+    if (!data || data.ok !== true || Number(data.site) !== 1) throw new Error("Latest failed");
+    const items = validateCaxlLatestItems(data.items);
+    if (!items.length) throw new Error("Empty latest list");
+    caxlLatestCache = { expires: Date.now() + CAXL_LATEST_TTL, items };
+    try { sessionStorage.setItem(CAXL_LATEST_CACHE_KEY, JSON.stringify(caxlLatestCache)); } catch (_) { }
+    return caxlLatestCache;
+  })();
+  try { return await caxlLatestRequest; } finally { caxlLatestRequest = null; }
+}
+function ensureCaxlLatestStyles() {
+  if (document.getElementById("caxlLatestStyles")) return;
+  const style = document.createElement("style");
+  style.id = "caxlLatestStyles";
+  style.textContent = `
+    .caxl-latest-post { margin: 18px 0; border: 1px solid #e4d2b5; border-radius: 12px; background: #fffaf0; overflow: hidden; }
+    .caxl-latest-post h2 { margin: 0; padding: 14px 16px; color: #a51000; font-size: 18px; background: #f4e8d3; }
+    .caxl-latest-post .caxl-latest-row { display:flex; align-items:center; gap:10px; justify-content:space-between; padding:12px 15px; color:#806044; text-decoration:none; border-bottom:1px solid #eadcc7; font-size:15px; line-height:1.65; }
+    .caxl-latest-row > span:first-child { min-width:0; flex:1; overflow-wrap:anywhere; }
+    .caxl-latest-row > span:last-child { flex-shrink:0; color:#a18a72; }
+    .caxl-latest-more { display:block; width:100%; padding:12px; border:0; background:transparent; color:#a51000; font:inherit; font-size:14px; cursor:pointer; text-align:center; }
+    .caxl-latest-note { padding:12px 15px; color:#826f5f; font-size:14px; text-align:center; }
+  `;
+  document.head.appendChild(style);
+}
+function showCaxlLatestItems(panel, cache, site, tid, home, expanded = false) {
+  const items = cache.items.filter(item => !(Number(site) === 1 && String(item.tid) === String(tid)));
+  const visible = expanded ? items : items.slice(0, 10);
+  panel.innerHTML = visible.map(item => `<a class="caxl-latest-row${home ? " home-sub-row" : ""}" href="#/1/${item.tid}"><span>${escapeHtml(item.subject)}</span><span class="home-sub-arrow">›</span></a>`).join("") || '<div class="caxl-latest-note">暂无最新发布</div>';
+  if (items.length > 10) {
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "caxl-latest-more";
+    more.textContent = expanded ? "收起列表" : "查看更多（共" + items.length + "篇）";
+    more.setAttribute("aria-expanded", String(expanded));
+    more.addEventListener("click", () => {
+      showCaxlLatestItems(panel, cache, site, tid, home, !expanded);
+      if (expanded) panel.scrollIntoView({block:"start"});
+    });
+    panel.appendChild(more);
+  }
+  panel.dataset.latestExpires = String(cache.expires);
+}
+async function loadCaxlLatestPanel(panel, site = 0, tid = 0, home = false) {
+  if (!panel || !panel.isConnected || panel.dataset.latestLoading === "1" || Number(panel.dataset.latestExpires || 0) > Date.now()) return;
+  ensureCaxlLatestStyles();
+  panel.dataset.latestLoading = "1";
+  panel.innerHTML = '<div class="caxl-latest-note">正在读取最新发布…</div>';
+  try {
+    const cache = await fetchCaxlLatest();
+    if (panel.isConnected) showCaxlLatestItems(panel, cache, site, tid, home);
+  } catch (error) {
+    if (panel.isConnected) {
+      panel.innerHTML = '<div class="caxl-latest-note">最新发布暂时无法加载</div>';
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "caxl-latest-more";
+      retry.textContent = "点击重试";
+      retry.addEventListener("click", () => loadCaxlLatestPanel(panel, site, tid, home));
+      panel.appendChild(retry);
+    }
+  } finally { delete panel.dataset.latestLoading; }
+}
+
 // 首页精选导航：固定 FID/TID；不依赖后台目录顺序。
 const CAXL_HOME_GROUPS = [
   {
@@ -113,6 +209,11 @@ const CAXL_HOME_GROUPS = [
         ]
       }
     ]
+  },
+  {
+    "fid": -1,
+    "name": "最新发布",
+    "latest": true
   },
   {
     "fid": 50,
@@ -342,7 +443,7 @@ function renderCaxlHomeMenu(box) {
   }
 }
 
-const RENDER_HOME_CACHE_VERSION = "v2";
+const RENDER_HOME_CACHE_VERSION = "v3";
 const RENDER_HOME_CACHE_PREFIX = `caxl_render_home_${RENDER_HOME_CACHE_VERSION}_site_`;
 
 function getRenderHomeCache(site) {
@@ -401,7 +502,7 @@ function renameCaxlRootChildren(children) { const list = Array.isArray(children)
     box.innerHTML = ` <div class="home-small-loading"> \u76EE\u5F55\u52A0\u8F7D\u5931\u8D25 </div> `;
   }
 }
-async function toggleHomeCategory(site, fid, button, homeIndex = -1) { const panel = document.getElementById(`home-sub-${site}-${fid}`); if (!panel) return; if (panel.classList.contains("open")) { panel.classList.remove("open"); button.classList.remove("open"); return; } const anchorTop = button.getBoundingClientRect().top; const library = button.closest(".home-library"); if (library) { library .querySelectorAll(".home-sub-list.open") .forEach(other => { other.classList.remove("open"); }); library .querySelectorAll(".home-category-head.open") .forEach(other => { other.classList.remove("open"); }); } button.classList.add("open"); panel.classList.add("open"); requestAnimationFrame(() => { const currentTop = button.getBoundingClientRect().top; const delta = currentTop - anchorTop; if (Math.abs(delta) > 1) { window.scrollBy({ top: delta, left: 0, behavior: "auto" }); } }); if (panel.dataset.loaded === "1") { return; }
+async function toggleHomeCategory(site, fid, button, homeIndex = -1) { const panel = document.getElementById(`home-sub-${site}-${fid}`); if (!panel) return; if (panel.classList.contains("open")) { panel.classList.remove("open"); button.classList.remove("open"); return; } const anchorTop = button.getBoundingClientRect().top; const library = button.closest(".home-library"); if (library) { library .querySelectorAll(".home-sub-list.open") .forEach(other => { other.classList.remove("open"); }); library .querySelectorAll(".home-category-head.open") .forEach(other => { other.classList.remove("open"); }); } button.classList.add("open"); panel.classList.add("open"); requestAnimationFrame(() => { const currentTop = button.getBoundingClientRect().top; const delta = currentTop - anchorTop; if (Math.abs(delta) > 1) { window.scrollBy({ top: delta, left: 0, behavior: "auto" }); } }); if (Number(site) === 1 && Number(fid) === -1) { await loadCaxlLatestPanel(panel, 0, 0, true); return; } if (panel.dataset.loaded === "1") { return; }
   if (Number(site) === 1) {
     const group = CAXL_HOME_GROUPS.find(group => group.fid === Number(fid) && (group.items || group.sections));
     if (group) {
@@ -469,7 +570,7 @@ async function renderPost(site, tid) { const app = document.getElementById("app"
     }
   }
 
-  if (!data.ok || !data.thread || !data.post) { throw new Error("Post not found"); } const thread = data.thread; const originalViews = Number(thread.views) || 0; const combinedViews = originalViews; const post = data.post; const prev = data.prev; const next = data.next; const date = formatDate(thread.dateline); app.innerHTML = ` <main class="page"> ${topBar(site, "\u8FD4\u56DE\u4E0A\u4E00\u7EA7", `#/${site}/f/${thread.fid}`, false)} <section class="post-heading"> <div class="post-heading-main"> <h1 class="post-title"> ${escapeHtml(thread.subject)} </h1> <div class="post-meta"> ${escapeHtml(SITE_NAMES[site])} \u00B7 ${escapeHtml(thread.author)} ${date ? ` \u00B7 ${date}` : ""} ${combinedViews > 0 ? ` \u00B7 \u6D4F\u89C8 ${escapeHtml(combinedViews)}` : ""} </div> </div> <button class="copy-btn share-page-btn post-share-btn" onclick="shareCurrentPage()"> \u8F6C\u53D1\u672C\u9875 </button> </section> <article class="post-card"> <div id="post-content" class="content"> </div> </article> ${prev || next ? ` <nav class="post-nav"> ${prev ? ` <div class="post-nav-row"> <span class="post-nav-label"> \u2190 \u4E0A\u4E00\u7BC7\uFF1A </span> <a href="#/${site}/${prev.tid}" class="post-nav-link"> ${escapeHtml(prev.subject)} </a> </div> ` : ""} ${next ? ` <div class="post-nav-row"> <span class="post-nav-label"> \u4E0B\u4E00\u7BC7\uFF1A </span> <a href="#/${site}/${next.tid}" class="post-nav-link"> ${escapeHtml(next.subject)} \u2192 </a> </div> ` : ""} </nav> ` : ""} </main> `; const content = document.getElementById("post-content"); if (content) { content.innerHTML = cleanPostMessage(post.message, { site, tid }); initEmbeddedFrames(site); initNativeLegacyPlaylist(content); restoreDailyStudyInteractivity(content, post.message, thread.subject); await restoreSpecialCalendarScripts(post.message, tid); }
+  if (!data.ok || !data.thread || !data.post) { throw new Error("Post not found"); } const thread = data.thread; const originalViews = Number(thread.views) || 0; const combinedViews = originalViews; const post = data.post; const prev = data.prev; const next = data.next; const date = formatDate(thread.dateline); app.innerHTML = ` <main class="page"> ${topBar(site, "\u8FD4\u56DE\u4E0A\u4E00\u7EA7", `#/${site}/f/${thread.fid}`, false)} <section class="post-heading"> <div class="post-heading-main"> <h1 class="post-title"> ${escapeHtml(thread.subject)} </h1> <div class="post-meta"> ${escapeHtml(SITE_NAMES[site])} \u00B7 ${escapeHtml(thread.author)} ${date ? ` \u00B7 ${date}` : ""} ${combinedViews > 0 ? ` \u00B7 \u6D4F\u89C8 ${escapeHtml(combinedViews)}` : ""} </div> </div> <button class="copy-btn share-page-btn post-share-btn" onclick="shareCurrentPage()"> \u8F6C\u53D1\u672C\u9875 </button> </section> <article class="post-card"> <div id="post-content" class="content"> </div> </article> ${prev || next ? ` <nav class="post-nav"> ${prev ? ` <div class="post-nav-row"> <span class="post-nav-label"> \u2190 \u4E0A\u4E00\u7BC7\uFF1A </span> <a href="#/${site}/${prev.tid}" class="post-nav-link"> ${escapeHtml(prev.subject)} </a> </div> ` : ""} ${next ? ` <div class="post-nav-row"> <span class="post-nav-label"> \u4E0B\u4E00\u7BC7\uFF1A </span> <a href="#/${site}/${next.tid}" class="post-nav-link"> ${escapeHtml(next.subject)} \u2192 </a> </div> ` : ""} </nav> ` : ""} <section class="caxl-latest-post"><h2>最新发布</h2><div id="caxl-latest-post-list"></div></section> </main> `; loadCaxlLatestPanel(document.getElementById("caxl-latest-post-list"), site, tid).catch(() => {}); const content = document.getElementById("post-content"); if (content) { content.innerHTML = cleanPostMessage(post.message, { site, tid }); initEmbeddedFrames(site); initNativeLegacyPlaylist(content); restoreDailyStudyInteractivity(content, post.message, thread.subject); await restoreSpecialCalendarScripts(post.message, tid); }
 recordPostView(site, tid).then(viewStats => {
   const addedViews = viewStats && Number.isFinite(Number(viewStats.new_views)) ? Number(viewStats.new_views) : 0;
   if (!addedViews) return;
@@ -576,3 +677,4 @@ function scheduleRenderPostPrefetch() {
 }
 
 function router() { const route = getRoute(); const postMatch = route.path.match(/^#\/([123])\/(\d+)$/); if (postMatch) { renderPost(Number(postMatch[1]), postMatch[2]); return; } const dirMatch = route.path.match(/^#\/([123])\/f\/(\d+)$/); if (dirMatch) { renderDirectory(Number(dirMatch[1]), dirMatch[2]); setTimeout(scheduleRenderPostPrefetch, 400); return; } const siteMatch = route.path.match(/^#\/([123])\/?$/); if (siteMatch) { renderSite(Number(siteMatch[1])); setTimeout(scheduleRenderPostPrefetch, 400); return; } renderHome(); setTimeout(scheduleRenderPostPrefetch, 400); } window.addEventListener("hashchange", router); if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", initGlobalTools, { once: true }); } else { initGlobalTools(); } router();
+250
